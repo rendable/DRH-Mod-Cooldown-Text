@@ -17,6 +17,7 @@ class Main extends Mod {
     var context:Context;
     var facade:DBFacade;
     var labels:Array<TextField> = [];
+    var shown:Array<Bool> = [];
     var watchedHud:Dynamic;
     var failed:Bool = false;
     var loggedBackend:String = "";
@@ -61,7 +62,17 @@ class Main extends Mod {
     }
 
     function update(event:Event):Void {
-        for (label in labels) label.visible = false;
+        for (i in 0...labels.length) shown[i] = false;
+        updateLabels();
+        // Setting visible marks a filtered TextField dirty and forces its
+        // cached bitmap to be redrawn, so only write it when it changes.
+        for (i in 0...labels.length) {
+            var label:TextField = labels[i];
+            if (!shown[i] && label.visible) label.visible = false;
+        }
+    }
+
+    function updateLabels():Void {
         if (facade == null || !context.core.alive || context.state.floor == null) return;
         try {
             var hud:Dynamic = Reflect.field(facade, "mHud");
@@ -227,7 +238,8 @@ class Main extends Mod {
         label.scaleX = label.scaleY = scale;
         label.x = center.x - (label.textWidth / 2 + 2) * scale;
         label.y = center.y - (label.textHeight / 2 + 2) * scale;
-        label.visible = true;
+        shown[index] = true;
+        if (!label.visible) label.visible = true;
     }
 
     function flashVisible(object:DisplayObject):Bool {

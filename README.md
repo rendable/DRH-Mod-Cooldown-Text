@@ -12,9 +12,13 @@ Adds centered countdown text to weapon, consumable and timed player-effect HUD i
 - Only displays timers; actual cooldowns are unchanged.
 <!-- /drh:show -->
 
+## Performance (0.2.3)
+
+Labels used to be hidden at the start of every frame and shown again when placed. In OpenFL each `visible` change marks the label dirty, and because the labels carry a glow filter, that forced their cached bitmap (text plus glow) to be redrawn every frame. 0.2.3 only changes `visible` when a label actually appears or disappears, so a label is redrawn when its text changes (ten times a second) instead of every frame.
+
 ## Requirements
 
-Dungeon Rampage Haxe V17 and DRH Mod API 1.2 or a compatible later 1.x release. The launcher resolves the API dependency. This mod uses game internals and may need updates for later game releases.
+Dungeon Rampage Haxe V19 and DRH Mod API 1.6 or a compatible later 1.x release. The launcher resolves the API dependency. This mod uses game internals and may need updates for later game releases.
 
 ## Installation
 
